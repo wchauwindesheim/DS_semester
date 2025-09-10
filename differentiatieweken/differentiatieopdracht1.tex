@@ -1,0 +1,127 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[dutch]{babel}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue}
+
+\title{Differentiatieweken 1: Data Science Differentiatieopdracht}
+\author{HBO-ICT -- Semester Data Science}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section*{Opdrachtomschrijving}
+In deze differentiatieopdracht voer je \textbf{individueel} een data-analyseproject uit volgens de \textbf{CRISP-DM methode}.  
+
+Je kiest één dataset uit de lijst hieronder, bedenkt een passende \textbf{onderzoeksvraag}, en werkt de fasen van CRISP-DM uit. Je kiest zelf of je de dataset benadert met regressie, classificatie of clustering, afhankelijk van de onderzoeksvraag.  
+
+\section*{Randvoorwaarden}
+\begin{itemize}[leftmargin=*,itemsep=4pt]
+    \item \textbf{CRISP-DM fasen verplicht:} 
+    \begin{enumerate}[label=\arabic*.]
+        \item Business Understanding
+        \item Data Understanding
+        \item Data Preparation
+        \item Modeling
+        \item Evaluation
+    \end{enumerate}
+    (De fase Deployment wordt in deze opdracht niet uitgevoerd.)
+    \item \textbf{Modeltype:} regressie, classificatie of clustering.
+    \item \textbf{Dataset:} kies uit de lijst met voorgeselecteerde datasets.
+    \item \textbf{Controleer Kaggle:} noteer in je verslag kort hoe je hebt gecontroleerd dat de dataset niet als uitgekauwde Kaggle-tutorial gebruikt wordt.
+\end{itemize}
+
+\section*{Datasets}
+Kies één dataset uit onderstaande lijst: 
+\\
+\\
+\noindent De onderstaande voorbeeldtaken zijn ter inspiratie. 
+Je formuleert zelf een onderzoeksvraag die past bij de dataset 
+en bij één van de modeltypen (regressie, classificatie of clustering).
+
+
+\begin{enumerate}
+    \item \textbf{Urban Trees Amsterdam (HuggingFace)} \\
+    Data over bomen in Amsterdam: soort, hoogte, kroonbreedte, Leaf Area Index (LAI), locatie. \\
+    Voorbeeldtaken: Regressie (hoogte/LAI), Classificatie (boomsoort), Clustering (boomkenmerken). \\
+    URL: \url{https://huggingface.co/datasets/Theozinh0/LAI_UrbanTrees_Amsterdam}
+
+    \item \textbf{EU Emissions Trading System (DataHub)} \\
+    Jaarlijkse uitstootcijfers per land en sector in het Europese emissiehandelssysteem. \\
+    Voorbeeldtaken: Regressie (uitstoot), Classificatie (hoog/laag uitstoot), Clustering (landenprofiel). \\
+    URL: \url{https://datahub.io/core/eu-emissions-trading-system}
+
+    \item \textbf{CBS: Energielevering aan woningen en bedrijven naar postcode (CBS Maatwerk 2023/46)} \\
+    Energielevering (gas, elektriciteit, warmte) per postcode6. \\
+    Voorbeeldtaken: Regressie (totaalverbruik), Classificatie (hoog/laag verbruik), Clustering (buurtprofielen). \\
+    URL: \url{https://www.cbs.nl/nl-nl/maatwerk/2023/46/energielevering-aan-woningen-en-bedrijven-naar-postcode}
+
+    \item \textbf{CBS: Personenauto’s actief; voertuigkenmerken, regio’s, 1 januari (incl. brandstofsoort)} \\
+    Aantallen actieve personenauto’s uitgesplitst naar o.a. bouwjaar, \emph{brandstofsoort}, gewicht en kleur; ook kenmerken van de eigenaar (o.a. provincie). \\
+    Voorbeeldtaken: Regressie (aandeel elektrische auto’s), Classificatie (gemeenten/provincies met hoog/laag EV-aandeel), Clustering (brandstofmixprofielen). \\
+    URL: \url{https://www.cbs.nl/nl-nl/cijfers/detail/85237NED}
+
+    \item \textbf{RDW: Voertuiggegevens en brandstofkenmerken} \\
+    Gegevens van voertuigen in Nederland met o.a. bouwjaar, massa, brandstofsoort, emissieklasse en verbruik. \\
+    Voorbeeldtaken: Regressie (voorspel CO\textsubscript{2}-uitstoot of massa), Classificatie (brandstofsoort voorspellen), 
+    Clustering (groepen voertuigen naar gebruiks- en milieukenmerken). \\
+    URL: \url{https://opendata.rdw.nl/browse?category=Voertuigen&limitTo=datasets}
+
+    \item \textbf{Eigen dataset (na goedkeuring docent)} \\
+    Je mag ook zelf een dataset aanbrengen, mits deze voldoet aan de volgende voorwaarden: \\
+    \begin{itemize}[leftmargin=*,itemsep=2pt]
+        \item De dataset is geschikt voor regressie, classificatie of clustering.  
+        \item De dataset is niet een uitgekauwde Kaggle-klassieker (zoals Titanic, Iris, MNIST, House Prices).  
+        \item De dataset heeft voldoende omvang en variatie om een zinvolle analyse te maken.  
+        \item De dataset wordt vooraf ter goedkeuring aan de docent voorgelegd.  
+    \end{itemize}
+    Pas na goedkeuring mag je met je eigen dataset aan de opdracht werken.
+    
+
+\end{enumerate}
+
+\section*{Voorbeelden van onderzoeksvragen}
+Om je op weg te helpen, vind je hieronder enkele mogelijke onderzoeksvragen per dataset. 
+Je formuleert uiteindelijk zelf een onderzoeksvraag, maar deze voorbeelden laten zien 
+hoe je de dataset kunt benaderen met regressie, classificatie of clustering.
+
+\begin{itemize}[leftmargin=*,itemsep=6pt]
+    \item \textbf{Urban Trees Amsterdam} \\
+    - Welke kenmerken (soort, kroonbreedte, locatie) verklaren het beste de hoogte van een boom? (regressie) \\
+    - Kun je de boomsoort voorspellen op basis van fysieke kenmerken? (classificatie) \\
+    - Welke clusters van bomen bestaan er in Amsterdam op basis van hoogte en kroonbreedte? (clustering)
+
+    \item \textbf{EU Emissions Trading System} \\
+    - Hoe goed kan de jaarlijkse uitstoot van een land worden voorspeld op basis van sectorverdeling en eerdere jaren? (regressie) \\
+    - Kun je landen indelen in hoog- en laaguitstoters? (classificatie) \\
+    - Welke groepen landen vertonen vergelijkbare uitstootprofielen? (clustering)
+
+    \item \textbf{CBS Energielevering} \\
+    - Welke factoren hangen samen met het totale energieverbruik per postcodegebied? (regressie) \\
+    - Kun je postcodegebieden classificeren als hoog- of laagverbruik? (classificatie) \\
+    - Welke clusters van buurten hebben een vergelijkbaar energieprofiel? (clustering)
+
+    \item \textbf{CBS Motorvoertuigen} \\
+    - Kun je het aandeel elektrische voertuigen in een gemeente voorspellen op basis van totaal aantal voertuigen en type? (regressie) \\
+    - Kun je gemeenten indelen in hoog of laag aandeel elektrisch? (classificatie) \\
+    - Welke groepen gemeenten hebben een vergelijkbare verdeling in brandstofsoorten? (clustering)
+\end{itemize}
+
+\section*{Op te leveren}
+\begin{itemize}[leftmargin=*,itemsep=4pt]
+    \item Een notebook (Jupyter of vergelijkbaar) waarin je de volledige CRISP-DM workflow laat zien.
+    \item Een kort verslag (2--4 pagina’s PDF) met:
+    \begin{itemize}
+        \item je onderzoeksvraag,
+        \item een korte beschrijving van de dataset,
+        \item de uitgevoerde analyses,
+        \item de resultaten en evaluatie,
+        \item een reflectie op beperkingen en mogelijke vervolgstappen.
+    \end{itemize}
+\end{itemize}
+
+\end{document}

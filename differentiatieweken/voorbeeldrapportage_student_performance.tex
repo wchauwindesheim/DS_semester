@@ -1,0 +1,64 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[dutch]{babel}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+
+\title{Voorbeeldrapportage CRISP-DM}
+\author{Student Performance Dataset}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section*{1. Business Understanding}
+Het doel van dit onderzoek is om te begrijpen welke factoren bijdragen aan de \textbf{eindscores van middelbare scholieren}.  
+De onderzoeksvraag luidt: \emph{``In hoeverre voorspelt studietijd en ouderlijk opleidingsniveau het eindcijfer van een leerling?''}  
+
+Dit is relevant omdat het inzicht kan geven in welke factoren belangrijk zijn voor schoolsucces.
+
+\section*{2. Data Understanding}
+De dataset bevat informatie van middelbare scholieren in Portugal. Variabelen zijn onder andere:
+\begin{itemize}
+    \item Geslacht, leeftijd, school
+    \item Studietijd per week
+    \item Aanwezigheid/afwezigheid
+    \item Ouderlijke achtergrond (opleiding, beroep)
+    \item Resultaten voor drie toetsen (G1, G2, G3)
+\end{itemize}
+
+De dataset bevat 649 observaties. Het doelattribuut is het eindcijfer (G3).  
+
+\section*{3. Data Preparation}
+\begin{itemize}
+    \item Missende waarden: geen aanwezig.  
+    \item Categorische variabelen (bijv. geslacht, school) zijn gecodeerd als dummyvariabelen.  
+    \item Focus op de features: studietijd, ouderlijk opleidingsniveau, aanwezigheid.  
+\end{itemize}
+
+\section*{4. Modeling}
+Een meervoudig lineair regressiemodel is toegepast met G3 (eindcijfer) als targetvariabele.  
+Features: studietijd, ouderlijk opleidingsniveau, aanwezigheid.  
+
+Daarnaast is een tweede model geprobeerd met alle variabelen om te vergelijken.
+
+\section*{5. Evaluation}
+De resultaten van het eenvoudige model:  
+\begin{itemize}
+    \item $R^2 = 0.32$ (redelijk verklaarde variantie).  
+    \item MAE = 2.1 (gemiddeld 2 punten verschil met het echte eindcijfer).  
+\end{itemize}
+
+Het model met alle variabelen deed het beter ($R^2 = 0.45$, MAE = 1.7).  
+
+\textbf{Conclusie:} studietijd en aanwezigheid spelen een duidelijke rol, maar ook andere factoren zoals eerdere cijfers (G1, G2) dragen sterk bij.  
+
+\section*{Reflectie}
+Het model laat zien dat leerlingkenmerken deels het eindcijfer kunnen voorspellen, maar er zijn ook veel factoren die buiten de dataset vallen (motivatie, kwaliteit van onderwijs, etc.).  
+
+Een logische vervolgstap zou zijn om classificatie toe te passen (bijv. ``geslaagd/niet geslaagd'') of meer contextuele data te verzamelen.
+
+\end{document}
